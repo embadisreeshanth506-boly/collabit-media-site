@@ -45,7 +45,7 @@
   <link rel="stylesheet" href="/seo.css">
   <link rel="stylesheet" href="/course.css">
 </head>
-<body>
+<body class="course-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="wrap">
     <header>
@@ -65,11 +65,16 @@
       <section class="course-hero" aria-labelledby="course-title">
         <div class="course-hero-copy">
           <p class="course-label">Self-paced course</p>
-          <h1 id="course-title">Practical AI for Small Business</h1>
+          <h1 id="course-title">Practical AI for <span>Small Business</span></h1>
           <p class="course-summary">Choose an everyday task, decide where AI can help, and build a pilot your team can measure.</p>
-          <a class="course-button" href="#lesson-1">Start learning</a>
+          <div class="course-actions">
+            <a class="course-button" href="#lesson-1">Start learning</a>
+            <a class="course-button course-button-secondary" href="#curriculum">View curriculum</a>
+          </div>
         </div>
-        <img class="course-cover" src="/assets/courses/practical-ai-cover.jpg" srcset="/assets/courses/practical-ai-cover-small.jpg 600w, /assets/courses/practical-ai-cover.jpg 1200w" sizes="(max-width: 620px) calc(100vw - 50px), (max-width: 860px) calc(100vw - 98px), 500px" width="1200" height="750" alt="An open notebook and laptop on a desk with a lime-green pencil." fetchpriority="high">
+        <div class="course-cover-frame">
+          <img class="course-cover" src="/assets/courses/practical-ai-cover.jpg" srcset="/assets/courses/practical-ai-cover-small.jpg 600w, /assets/courses/practical-ai-cover.jpg 1200w" sizes="(max-width: 820px) calc(100vw - 66px), 520px" width="1200" height="750" alt="An open notebook and laptop on a desk with a lime-green pencil." fetchpriority="high">
+        </div>
       </section>
 
       <dl class="course-facts" aria-label="Course details">
@@ -79,23 +84,16 @@
         <div><dt>Access</dt><dd>Free, no sign-up</dd></div>
       </dl>
 
-      <section class="course-outcomes" aria-labelledby="outcomes-title">
-        <h2 id="outcomes-title">What you’ll learn</h2>
-        <ul role="list">
-          <li><h3>Choose a useful task</h3><p>Spot repeatable office work and decide how you’ll check the result.</p></li>
-          <li><h3>Design a workflow</h3><p>Define what an AI agent can read, what it should produce, and who reviews its work.</p></li>
-          <li><h3>Put it into practice</h3><p>Adapt one piece of content for two channels and plan how to measure the outcome.</p></li>
-        </ul>
-      </section>
-
-      <section class="course-curriculum" id="curriculum" aria-labelledby="curriculum-title">
+      <section class="course-curriculum" id="curriculum" tabindex="-1" aria-labelledby="curriculum-title">
         <div class="course-section-intro">
           <h2 id="curriculum-title">Course curriculum</h2>
           <p>Work through the readings in order. Each lesson gives you one task to try with your own business or a sample project.</p>
         </div>
         <ol class="course-lessons" role="list">
           <li id="lesson-1" tabindex="-1">
-            <div>
+            <img class="course-lesson-cover" src="/assets/blog/ai-in-the-workplace-small.jpg" width="720" height="377" alt="" loading="lazy" decoding="async">
+            <div class="course-lesson-body">
+              <p class="course-label">Lesson 1 · Foundations</p>
               <h3>Find the right task for AI</h3>
               <p>See how AI changes everyday office work, where it saves time, and when someone needs to check the result.</p>
               <p class="course-practice"><strong>Try it</strong> Write down one recurring task and how long it takes today.</p>
@@ -103,7 +101,9 @@
             </div>
           </li>
           <li id="lesson-2">
-            <div>
+            <img class="course-lesson-cover" src="/assets/blog/ai-agents-for-small-businesses-small.jpg" width="720" height="377" alt="" loading="lazy" decoding="async">
+            <div class="course-lesson-body">
+              <p class="course-label">Lesson 2 · Workflows</p>
               <h3>Design a small AI agent workflow</h3>
               <p>Compare agent use cases for sales, support, and scheduling. Pick a task with a clear source and a result you can check.</p>
               <p class="course-practice"><strong>Try it</strong> List the sources, draft output, and approval step for your chosen task.</p>
@@ -111,7 +111,9 @@
             </div>
           </li>
           <li id="lesson-3">
-            <div>
+            <img class="course-lesson-cover" src="/assets/blog/ai-content-distribution-small.jpg" width="720" height="377" alt="" loading="lazy" decoding="async">
+            <div class="course-lesson-body">
+              <p class="course-label">Lesson 3 · Content</p>
               <h3>Repurpose and distribute content</h3>
               <p>Take one approved piece of content and adapt it for formats such as email, social posts, and short video.</p>
               <p class="course-practice"><strong>Try it</strong> Draft two versions of the same idea for different channels.</p>
@@ -119,6 +121,15 @@
             </div>
           </li>
         </ol>
+      </section>
+
+      <section class="course-outcomes" aria-labelledby="outcomes-title">
+        <h2 id="outcomes-title">What you’ll learn</h2>
+        <ul role="list">
+          <li><h3>Choose a useful task</h3><p>Spot repeatable office work and decide how you’ll check the result.</p></li>
+          <li><h3>Design a workflow</h3><p>Define what an AI agent can read, what it should produce, and who reviews its work.</p></li>
+          <li><h3>Put it into practice</h3><p>Adapt one piece of content for two channels and plan how to measure the outcome.</p></li>
+        </ul>
       </section>
 
       <section class="course-project" aria-labelledby="project-title">
