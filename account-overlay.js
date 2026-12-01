@@ -1,3 +1,5 @@
+import { loadSession } from "/account-session.js";
+
 const launcher = document.querySelector(".account-login-link");
 let modal;
 launcher.addEventListener("click", event => {
@@ -14,9 +16,15 @@ launcher.addEventListener("click", event => {
     window.addEventListener("message", e => {
       if (e.origin !== location.origin || e.source !== modal.querySelector("iframe").contentWindow) return;
       if (e.data === "account-close") modal.close();
-      if (e.data === "account-in") launcher.textContent = "My account";
-      if (e.data === "account-out") launcher.textContent = "Login";
     });
   }
   modal.showModal();
+});
+
+loadSession().then(({ auth, sdk }) => {
+  sdk.onAuthStateChanged(auth, user => {
+    launcher.textContent = user ? "My account" : "Login";
+  });
+}).catch(() => {
+  launcher.textContent = "Account";
 });

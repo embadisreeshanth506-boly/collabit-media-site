@@ -1,12 +1,5 @@
-const firebaseConfig = {
-  apiKey: "AIzaSyBanTpOXDFjnTI-eS23wCI1AaJ-6OuQ59A",
-  authDomain: "collabitmedia-9141e.firebaseapp.com",
-  projectId: "collabitmedia-9141e",
-  storageBucket: "collabitmedia-9141e.firebasestorage.app",
-  messagingSenderId: "269861906142",
-  appId: "1:269861906142:web:3c3551e5cf4b1d94a5844f",
-  measurementId: "G-FZ8TPEFH2Y"
-};
+import { loadSession } from "/account-session.js";
+
 const status = document.querySelector("#status");
 const form = document.querySelector("#account-form");
 const byId = id => document.getElementById(id);
@@ -23,12 +16,7 @@ const submit = document.querySelector("#submit");
 const signout = document.querySelector("#signout");
 
 async function startAccount() {
-  const [app, sdk] = await Promise.all([
-    import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js"),
-    import("https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js")
-  ]);
-  const firebaseApp = app.initializeApp(firebaseConfig);
-  const auth = sdk.getAuth(firebaseApp);
+  const { firebaseApp, auth, sdk } = await loadSession();
   import("https://www.gstatic.com/firebasejs/10.12.5/firebase-analytics.js")
     .then(async analytics => {
       if (await analytics.isSupported()) analytics.getAnalytics(firebaseApp);
@@ -38,7 +26,6 @@ async function startAccount() {
   sdk.onAuthStateChanged(auth, user => {
     form.hidden = Boolean(user);
     byId("heading").textContent = user ? "Your account" : titles[mode];
-    if (embedded) parent.postMessage(user ? "account-in" : "account-out", location.origin);
     document.querySelector("#profile").hidden = !user;
     document.querySelector("#identity").textContent = user ? "Signed in as " + user.email : "";
     password.value = "";
