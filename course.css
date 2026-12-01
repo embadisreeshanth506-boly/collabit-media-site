@@ -433,3 +433,7 @@
   color: var(--course-orange);
   font: 800 1.25rem/1.3 Manrope, sans-serif;
 }
+
+.course-card-link { display: block; color: inherit; }
+.course-card-link:hover h3, .course-card-link:focus-visible h3 { color: var(--course-orange); text-decoration: underline; }
+.course-card-link:focus-visible { outline-offset: -3px; }
