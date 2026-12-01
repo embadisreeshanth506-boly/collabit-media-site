@@ -1,11 +1,12 @@
 .course-page {
-  --course-background: #101a17;
-  --course-panel: #182720;
-  --course-text: #f0f6ed;
-  --course-muted: #bac9be;
-  --course-border: #354b40;
-  --course-lime: #c6fb72;
-  background: radial-gradient(ellipse at 78% 0, #253f2c 0, transparent 42rem), var(--course-background);
+  font-family: Inter, sans-serif;
+  --course-background: #07070A;
+  --course-panel: #170F0C;
+  --course-text: #F4F2EE;
+  --course-muted: #9C968C;
+  --course-border: #2F2A28;
+  --course-orange: #F08A3C;
+  background: radial-gradient(ellipse at 50% 30%, #291A11 0%, #170F0C 25%, #07070A 65%), var(--course-background);
   color: var(--course-text);
 }
 
@@ -15,12 +16,14 @@
 }
 
 .course-page header {
+  background: #000;
+  flex-wrap: wrap;
   border-bottom: 1px solid var(--course-border);
 }
 
 .course-page .mark {
-  background: var(--course-lime);
-  color: #17251b;
+  background: var(--course-orange);
+  color: #07070A;
 }
 
 .course-page .nav,
@@ -29,7 +32,7 @@
 }
 
 .course-page .nav a[aria-current="page"] {
-  color: var(--course-lime);
+  color: var(--course-orange);
 }
 
 .course-page header .pill,
@@ -42,16 +45,42 @@
 }
 
 .course-page .motion-toggle:hover {
-  background: #283d31;
+  background: #3D2516;
 }
 
 .course-page .skip-link {
-  background: var(--course-lime);
-  color: #142019;
+  background: var(--course-orange);
+  color: #07070A;
 }
 
 .course-page :focus-visible {
-  outline-color: var(--course-lime);
+  outline-color: var(--course-orange);
+}
+
+.course-page .brand {
+  font: 800 clamp(2rem, 3vw, 2.25rem)/1 Manrope, sans-serif;
+  color: #F58D42;
+}
+
+.course-page header .pill,
+.course-page .mark {
+  background: #F58D42;
+  color: #07070A;
+}
+
+.course-page .nav {
+  font: 500 1rem/1.4 Inter, sans-serif;
+  flex-wrap: wrap;
+}
+
+.course-page header .pill,
+.course-page .course-button {
+  font: 600 1rem/1.4 Inter, sans-serif;
+}
+
+.course-price {
+  display: block;
+  font: 800 clamp(3rem, 5vw, 4rem)/1 Manrope, sans-serif;
 }
 
 .course-main {
@@ -66,23 +95,23 @@
 }
 
 .course-label {
-  font-size: 0.875rem;
-  font-weight: 700;
+  font: 600 0.875rem/1.4 "IBM Plex Mono", monospace;
   letter-spacing: 0.09em;
   text-transform: uppercase;
 }
 
 .course-hero .course-label,
 .course-hero h1 span {
-  color: var(--course-lime);
+  color: var(--course-orange);
 }
 
 .course-hero h1 {
   margin: 0.9rem 0 1.2rem;
-  font-size: clamp(2.65rem, 6.1vw, 5.45rem);
-  font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.075em;
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  font-weight: 700;
+  font: italic 400 clamp(3rem, 6vw, 4.5rem)/1.05 "Instrument Serif", Georgia, serif;
+  color: var(--course-orange);
+  letter-spacing: -0.025em;
 }
 
 .course-hero h1 span {
@@ -92,7 +121,7 @@
 .course-summary {
   max-width: 38ch;
   color: var(--course-muted);
-  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-size: clamp(1rem, 2vw, 1.125rem);
   line-height: 1.65;
 }
 
@@ -111,13 +140,13 @@
   padding: 0.75rem 1.15rem;
   border: 1px solid transparent;
   border-radius: 0.65rem;
-  background: var(--course-lime);
-  color: #17251b;
+  background: var(--course-orange);
+  color: #07070A;
   font-weight: 700;
 }
 
 .course-button:hover {
-  background: #ddffae;
+  background: #F58D42;
 }
 
 .course-button-secondary {
@@ -128,14 +157,14 @@
 
 .course-button-secondary:hover {
   border-color: var(--course-muted);
-  background: #283d31;
+  background: #3D2516;
 }
 
 .course-cover-frame {
   padding: clamp(0.45rem, 1vw, 0.75rem);
-  border: 1px solid #4a6a55;
+  border: 1px solid #2F2A28;
   border-radius: 1.4rem;
-  background: #21372a;
+  background: #170F0C;
 }
 
 .course-cover {
@@ -180,9 +209,11 @@
 }
 
 .course-main h2 {
+  font-family: Manrope, sans-serif;
+  color: var(--course-orange);
   margin: 0 0 0.7rem;
-  font-size: clamp(1.85rem, 4vw, 3.05rem);
-  font-weight: 800;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
   letter-spacing: -0.05em;
 }
 
@@ -214,21 +245,13 @@
 }
 
 .course-lessons li {
-  --lesson-accent: var(--course-lime);
+  --lesson-accent: var(--course-orange);
   display: flex;
   flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--course-border);
   border-radius: 1rem;
   background: var(--course-panel);
-}
-
-.course-lessons li:nth-child(2) {
-  --lesson-accent: #a1e7df;
-}
-
-.course-lessons li:nth-child(3) {
-  --lesson-accent: #e6d4fc;
 }
 
 .course-lessons li:target {
@@ -290,14 +313,14 @@
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.45fr);
   gap: clamp(1.25rem, 5vw, 4rem);
   padding: clamp(1.35rem, 5vw, 3.1rem);
-  border: 1px solid #426453;
+  border: 1px solid #2F2A28;
   border-radius: 1.15rem;
-  background: #1b3027;
+  background: #170F0C;
 }
 
 .course-project .course-label {
   margin-bottom: 0.65rem;
-  color: #a1e7df;
+  color: #F08A3C;
 }
 
 .course-project ol {
