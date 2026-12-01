@@ -78,10 +78,7 @@
   font: 600 1rem/1.4 Inter, sans-serif;
 }
 
-.course-price {
-  display: block;
-  font: 800 clamp(3rem, 5vw, 4rem)/1 Manrope, sans-serif;
-}
+
 
 .course-main {
   padding: clamp(2.5rem, 6vw, 5.75rem) 0 clamp(3.5rem, 8vw, 7rem);
@@ -110,7 +107,7 @@
   font-size: clamp(3rem, 6vw, 4.5rem);
   font-weight: 700;
   font: italic 400 clamp(3rem, 6vw, 4.5rem)/1.05 "Instrument Serif", Georgia, serif;
-  color: var(--course-orange);
+  color: var(--course-text);
   letter-spacing: -0.025em;
 }
 
@@ -160,47 +157,59 @@
   background: #3D2516;
 }
 
-.course-cover-frame {
-  padding: clamp(0.45rem, 1vw, 0.75rem);
-  border: 1px solid #2F2A28;
-  border-radius: 1.4rem;
-  background: #170F0C;
+.course-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
 }
-
+.course-tags span {
+  padding: .4rem .75rem;
+  border: 1px solid var(--course-border);
+  border-radius: 2rem;
+  background: #3D2516;
+  color: var(--course-text);
+  font: 600 .75rem/1.4 "IBM Plex Mono", monospace;
+}
+.course-cover-frame {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--course-border);
+  border-radius: 1.25rem;
+  background: var(--course-panel);
+}
 .course-cover {
   display: block;
   width: 100%;
+  aspect-ratio: 1 / 1.08;
   height: auto;
-  border-radius: 0.95rem;
+  object-fit: cover;
 }
-
-.course-facts {
+.course-cover-frame figcaption {
+  position: absolute;
+  inset: auto .9rem .9rem;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: clamp(2rem, 5vw, 4rem) 0 0;
-  padding: 1rem 0;
+  gap: .35rem;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--course-orange);
+  border-radius: .5rem;
+  background: #170F0CF5;
+}
+.course-cover-frame strong {
+  font: 700 1.4rem/1.25 Manrope, sans-serif;
+}
+.course-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem clamp(1rem, 3vw, 2.5rem);
+  margin: 1.5rem 0 0;
+  padding: .9rem 0;
   border-block: 1px solid var(--course-border);
 }
-
-.course-facts div {
-  padding: 0.25rem clamp(0.65rem, 2.6vw, 2rem);
-}
-
-.course-facts div + div {
-  border-left: 1px solid var(--course-border);
-}
-
-.course-facts dt {
-  margin-bottom: 0.3rem;
-  color: var(--course-muted);
-  font-size: 0.875rem;
-}
-
-.course-facts dd {
-  margin: 0;
-  color: var(--course-text);
-  font-weight: 700;
-}
+.course-facts div { display: flex; flex-direction: column; }
+.course-facts dt { color: var(--course-muted); font: 600 .75rem/1.5 "IBM Plex Mono", monospace; }
+.course-facts dd { order: -1; margin: 0; font: 800 2rem/1.25 Manrope, sans-serif; }
+.course-actions .course-button { gap: .75rem; border-radius: 2rem; }
 
 .course-curriculum,
 .course-outcomes,
@@ -358,14 +367,7 @@
 }
 
 @media (max-width: 590px) {
-  .course-facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.8rem 0;
-  }
-
-  .course-facts div:nth-child(odd) {
-    border-left: 0;
-  }
+  .course-cover { aspect-ratio: 4 / 3; }
 
   .course-lessons,
   .course-outcomes ul {
