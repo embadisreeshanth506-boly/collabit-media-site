@@ -37,7 +37,7 @@
       form:focus-within { box-shadow:0 0 0 2px #7269db55; }
       input { flex:1; min-width:0; height:38px; border:0; outline:0; background:white; color:#202029; }
       small { text-align:center; font-size:11px; color:#626271; margin:0 0 .7rem; }
-      #toggle { display:block; margin-left:auto; min-width:8rem; min-height:3.75rem; border-radius:2rem; background:#f58d42; font-weight:700; font-size:20px; box-shadow:0 4px 20px #0004; }
+      #toggle { display:grid; place-items:center; margin-left:auto; width:3.75rem; height:3.75rem; padding:0; border-radius:50%; background:#f58d42; font-weight:700; font-size:20px; box-shadow:0 4px 20px #0004; }
     </style>
     <section id="panel" hidden aria-label="Collabit site assistant">
       <header><button class="icon" id="topics" aria-label="Toggle suggested questions" aria-controls="choices" aria-expanded="true">»</button>
@@ -50,7 +50,12 @@
       <form><input aria-label="Your question" placeholder="Ask about Collabit Media…" maxlength="500" required><button class="icon" aria-label="Send message">↑</button></form>
       <small>Automated site assistant</small>
     </section>
-    <button id="toggle" aria-expanded="false" aria-controls="panel">Chat</button>`;
+    <button id="toggle" aria-label="Open chat" aria-expanded="false" aria-controls="panel">
+      <svg aria-hidden="true" focusable="false" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 3.5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-6 4v-4a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2Z"/>
+        <path d="M7 8.5h10M7 12.5h6"/>
+      </svg>
+    </button>`;
   document.body.append(host);
   const panel = widget.querySelector("#panel");
   const toggle = widget.querySelector("#toggle");
