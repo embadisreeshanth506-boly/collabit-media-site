@@ -15,19 +15,21 @@
   const widget = host.attachShadow({mode: "open"});
   widget.innerHTML = `
     <style>
-      :host { position:fixed; right: max(1rem,env(safe-area-inset-right)); bottom:max(1rem,env(safe-area-inset-bottom)); z-index:1000; font:16px/1.45 system-ui,sans-serif; color:#f4f2ee; }
+      :host { position:fixed; right: max(1rem,env(safe-area-inset-right)); bottom:max(1rem,env(safe-area-inset-bottom)); z-index:1000; font:18px/1.5 system-ui,sans-serif; color:#f4f2ee; }
       * { box-sizing:border-box; }
       button,input { font:inherit; }
       button { border:0; border-radius:1.5rem; background:#f08a3c; color:#07070a; cursor:pointer; padding:.6rem .9rem; font-weight:650; }
       button:focus-visible,a:focus-visible,input:focus-visible { outline:3px solid #ffad72; outline-offset:2px; }
-      #panel { width:min(23rem,calc(100vw - 2rem)); max-height:calc(100dvh - 6rem); display:flex; flex-direction:column; gap:.75rem; padding:1rem; margin-bottom:.6rem; background:#170f0c; border:1px solid #776456; border-radius:1rem; box-shadow:0 8px 30px #0005; }
+      #panel { width:min(30rem,calc(100vw - 2rem)); height:min(37rem,calc(100dvh - 7rem - env(safe-area-inset-bottom))); overflow:auto; display:flex; flex-direction:column; gap:.75rem; padding:1rem; margin-bottom:.6rem; background:#170f0c; border:1px solid #776456; border-radius:1rem; box-shadow:0 8px 30px #0005; }
       #panel[hidden] { display:none; }
-      #toggle { display:block; margin-left:auto; }
-      #log { overflow:auto; overflow-wrap:anywhere; }
+      #toggle { display:block; margin-left:auto; min-width:8rem; min-height:3.75rem; font-size:1.25rem; box-shadow:0 4px 20px #0005; }
+      #panel > strong { font-size:1.375rem; }
+      #panel button, input { min-height:2.75rem; }
+      #log { flex:1 0 3rem; overflow:auto; overflow-wrap:anywhere; }
       p { margin:.3rem 0 .7rem; }
       a { display:block; color:#ffad72; margin:.25rem 0; }
       #choices, form { display:flex; flex-wrap:wrap; gap:.4rem; }
-      #choices button { font-size:.85rem; background:#39271d; color:#f4f2ee; }
+      #choices button { font-size:1rem; background:#39271d; color:#f4f2ee; }
       input { flex:1; min-width:0; border:1px solid #786a60; border-radius:.6rem; padding:.55rem; background:#fff; color:#17100c; }
     </style>
     <section id="panel" hidden aria-label="Collabit site assistant">
