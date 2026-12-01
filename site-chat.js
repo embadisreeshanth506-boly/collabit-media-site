@@ -40,13 +40,13 @@
       #toggle { display:block; margin-left:auto; min-width:8rem; min-height:3.75rem; border-radius:2rem; background:#f58d42; font-weight:700; font-size:20px; box-shadow:0 4px 20px #0004; }
     </style>
     <section id="panel" hidden aria-label="Collabit site assistant">
-      <header><button class="icon" id="topics" aria-label="Show chat topics" aria-controls="choices" aria-expanded="false">»</button>
+      <header><button class="icon" id="topics" aria-label="Toggle suggested questions" aria-controls="choices" aria-expanded="true">»</button>
         <strong><b aria-hidden="true">c</b>Collabit Media</strong>
         <span><button class="icon" id="reset" aria-label="New conversation" title="New conversation">+</button>
         <button class="icon" id="close" aria-label="Minimize chat" title="Minimize chat">⌄</button></span>
       </header>
       <div id="log" role="log" aria-live="polite"><p>Hey! Welcome to Collabit Media. Curious about AI basics, prompt engineering, or making films with AI? I can help you explore our upcoming courses, with prices starting at ₹499. What would you like to learn?</p></div>
-      <div id="choices" hidden><button>Courses</button><button>Services</button><button>Blog</button><button>Contact</button></div>
+      <div id="choices" role="group" aria-label="Suggested questions"></div>
       <form><input aria-label="Your question" placeholder="Ask about Collabit Media…" maxlength="500" required><button class="icon" aria-label="Send message">↑</button></form>
       <small>Automated site assistant</small>
     </section>
@@ -68,13 +68,37 @@
     choices.hidden = !show;
     topicsButton.setAttribute("aria-expanded", String(show));
   }
+  const firstQuestions = ["What courses are coming soon?", "What services do you offer?", "Where can I read your articles?"];
+  function suggest(questions) {
+    choices.replaceChildren(...questions.map(question => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = question;
+      return button;
+    }));
+  }
+  function nextQuestions(match) {
+    const links = match?.[2] || [];
+    if (links.some(([, url]) => url === "/course")) {
+      return ["How much is AI Basics?", "Tell me about Prompt Engineering", "What is Filmmaking with AI?"];
+    }
+    if (links.some(([, url]) => url.startsWith("/courses/"))) {
+      return ["What other courses are coming soon?", "Where can I watch your videos?"];
+    }
+    if (links.some(([, url]) => url === "/services")) {
+      return ["How can I contact the team?", "Where can I see your products?"];
+    }
+    return firstQuestions;
+  }
+  suggest(firstQuestions);
   const welcome = log.firstElementChild;
   topicsButton.addEventListener("click", () => showTopics(choices.hidden));
   widget.querySelector("#close").addEventListener("click", () => setOpen(false));
   widget.querySelector("#reset").addEventListener("click", () => {
     log.replaceChildren(welcome);
     input.value = "";
-    showTopics(false);
+    suggest(firstQuestions);
+    showTopics(true);
     input.focus();
   });
   function answer(question) {
@@ -93,6 +117,7 @@
       reply.append(link);
     }
     log.append(reply);
+    suggest(nextQuestions(match));
     log.scrollTop = log.scrollHeight;
   }
   toggle.addEventListener("click", () => setOpen(panel.hidden));
