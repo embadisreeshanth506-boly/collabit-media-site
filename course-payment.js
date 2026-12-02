@@ -7,6 +7,9 @@ const course = button.dataset.paidCourse;
 const {auth,sdk} = await loadSession();
 let ready = false;
 let checkoutScript;
+let unavailable = false;
+const purchasePage = course !== "practical-ai";
+const unavailableMessage = "Checkout is temporarily unavailable for this course. Please try again later.";
 
 async function access(action, user) {
   const headers = {"Content-Type":"application/json"};
@@ -16,14 +19,10 @@ async function access(action, user) {
 }
 function render(result) {
   ready = result.state === "owned";
-  const enrollment = document.querySelector("[data-enrollment]");
-  if (enrollment) {
-    const states = { unavailable:"Currently closed", owned:"Enrolled", guest:"Open", locked:"Open", checkout:"Open", review:"Under review" };
-    enrollment.textContent = states[result.state] || "Check availability";
-  }
-  const labels = {owned:"Watch course video", unavailable:enrollment ? "Enrollment closed" : "Coming soon", review:"Check payment status", retry:"Check availability"};
+  unavailable = result.state === "unavailable";
+  const labels = {owned:"Watch course video", unavailable:purchasePage ? button.dataset.buy : "Coming soon", review:"Check payment status", retry:"Check availability"};
   button.textContent = labels[result.state] || button.dataset.buy;
-  button.disabled = result.state === "unavailable";
+  button.disabled = unavailable && !purchasePage;
 }
 async function refresh(user) {
   try {
@@ -51,6 +50,7 @@ function loadCheckout() {
   return checkoutScript;
 }
 button.onclick = async () => {
+  if (unavailable) { message.textContent = unavailableMessage; return; }
   const user = auth.currentUser;
   if (!user) { document.querySelector(".account-login-link").click(); return; }
   button.disabled = true;
@@ -78,6 +78,7 @@ button.onclick = async () => {
         modal:{ondismiss:() => refresh(auth.currentUser)}
       }).open();
     } else if (result.state === "review") message.textContent = "This payment needs review. Check your Razorpay receipt.";
+    else if (result.state === "unavailable") message.textContent = unavailableMessage;
     else if (result.state === "retry") message.textContent = "The payment service is unavailable. Please try again.";
   } catch { message.textContent = "Unable to connect. Please try again."; button.disabled = false; }
 };
