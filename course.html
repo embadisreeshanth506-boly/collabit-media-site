@@ -73,16 +73,24 @@
             <div><dt>Course price</dt><dd>₹499</dd></div>
           </dl>
           <div class="course-actions">
-            <button type="button" class="course-button" data-paid-course="practical-ai" data-buy="Buy course · ₹499" disabled>Coming soon</button>
+            
             <a class="course-button course-button-secondary" href="https://www.youtube.com/channel/UCsr6v_O2If_po_cNKwXWcXw/">Watch free on YouTube</a>
           </div>
         </div>
+        <aside class="course-checkout" aria-labelledby="checkout-heading">
         <figure class="course-cover-frame">
           <img class="course-cover" src="/assets/courses/practical-ai-cover.jpg" srcset="/assets/courses/practical-ai-cover-small.jpg 600w, /assets/courses/practical-ai-cover.jpg 1200w" sizes="(max-width: 820px) calc(100vw - 66px), 520px" width="1200" height="750" alt="An open notebook and laptop on a desk with a lime-green pencil." fetchpriority="high">
           <figcaption><span class="course-label">Final project</span><strong>Your two-week AI pilot</strong></figcaption>
         </figure>
+          <div class="checkout-summary">
+            <h2 id="checkout-heading">Course checkout</h2>
+            <p class="checkout-total"><span>One-time payment</span><strong>₹499</strong></p>
+            <button type="button" class="course-button" data-paid-course="practical-ai" data-buy="Buy course · ₹499" disabled>Coming soon</button>
+            <p id="course-payment-status" role="status"></p>
+          </div>
+        </aside>
       </section>
-      <p id="course-payment-status" role="status"></p>
+      
       <video id="paid-video" controls playsinline hidden style="width:100%;max-height:80vh"></video>
 
       <section class="course-upcoming" aria-labelledby="upcoming-title">
