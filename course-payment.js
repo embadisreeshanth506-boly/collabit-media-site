@@ -16,7 +16,12 @@ async function access(action, user) {
 }
 function render(result) {
   ready = result.state === "owned";
-  const labels = {owned:"Watch course video", unavailable:"Coming soon", review:"Check payment status", retry:"Check availability"};
+  const enrollment = document.querySelector("[data-enrollment]");
+  if (enrollment) {
+    const states = { unavailable:"Currently closed", owned:"Enrolled", guest:"Open", locked:"Open", checkout:"Open", review:"Under review" };
+    enrollment.textContent = states[result.state] || "Check availability";
+  }
+  const labels = {owned:"Watch course video", unavailable:enrollment ? "Enrollment closed" : "Coming soon", review:"Check payment status", retry:"Check availability"};
   button.textContent = labels[result.state] || button.dataset.buy;
   button.disabled = result.state === "unavailable";
 }
