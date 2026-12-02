@@ -437,20 +437,3 @@
 .course-card-link { display: block; color: inherit; }
 .course-card-link:hover h3, .course-card-link:focus-visible h3 { color: var(--course-orange); text-decoration: underline; }
 .course-card-link:focus-visible { outline-offset: -3px; }
-
-.course-checkout {
-  min-width: 0;
-  align-self: start;
-  overflow: hidden;
-  border: 1px solid var(--course-border);
-  border-radius: 1.25rem;
-  background: var(--course-panel);
-}
-.course-checkout .course-cover-frame { border: 0; border-radius: 0; }
-.course-checkout .course-cover { aspect-ratio: 2.35; }
-.checkout-summary { padding: clamp(1rem, 3vw, 1.75rem); }
-.course-main .checkout-summary h2 { font-size: 1.5rem; letter-spacing: -.025em; }
-.checkout-total { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 1rem 0; color: var(--course-muted); }
-.checkout-total strong { font: 800 2rem/1.2 Manrope, sans-serif; color: var(--course-text); }
-.checkout-summary .course-button { width: 100%; cursor: pointer; }
-.checkout-summary [role="status"]:not(:empty) { margin-top: .8rem; }
