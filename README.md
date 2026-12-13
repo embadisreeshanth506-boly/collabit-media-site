@@ -14,6 +14,14 @@ TheTechTree is a technology-focused sub-company of Collabit Media.
 
 Explore our **[development and marketing services](https://collabitmedia.in/services)**, or use the **[website and app project brief checklist](https://collabitmedia.in/project-planning-guide)** to organise your goals, audience, required features, content, and launch plans.
 
+## Build your first app and share it
+
+Start with a study planner you can run in a browser. These guides cover the work from the first prompt through launch.
+
+- [Build a study planner with AI](https://collabitmedia.in/blog/how-to-build-apps-with-ai) using HTML, CSS and JavaScript. The walkthrough includes prompts, a local storage example, a test checklist and GitHub Pages deployment.
+- [Plan a small AI agent pilot](https://collabitmedia.in/blog/ai-agents-for-small-businesses) if you want to automate a recurring task. Choose a human review step and measure how many drafts need corrections.
+- [Distribute a launch article across channels](https://collabitmedia.in/blog/ai-content-distribution) by adapting it into an email, a short video and a social post.
+
 ## About this repository
 
 This is a static HTML, CSS, and JavaScript website deployed with Vercel at `collabitmedia.in`. It contains the marketing site, not the source code for the featured apps.
